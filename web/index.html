@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video Studio</title>
+<link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+<header>
+  <div class="titel"><span class="punkt"></span><b>Video Studio</b><span id="projekt"></span></div>
+  <div class="status" id="status">lädt …</div>
+  <div class="knoepfe">
+    <button id="undo" title="Rückgängig (Cmd+Z)">↶</button>
+    <button id="redo" title="Wiederholen (Cmd+Shift+Z)">↷</button>
+    <button id="hilfe" title="Tastenkürzel">?</button>
+    <button id="rendern" class="rand">Abnehmen und Rendern</button>
+    <button id="weiter" class="blau">Weitergeben</button>
+  </div>
+</header>
+
+<main>
+  <section id="chat">
+    <div class="kopf"><span class="punkt"></span><b>Claude</b></div>
+    <div id="chatliste"><p class="leer">Sag Claude, was am Schnitt anders sein soll, zum Beispiel „nimm beim zweiten Satz den anderen Anlauf“ oder „schneid die Pause nach dem Hook raus“. Claude kennt den Abspielkopf und den ausgewählten Clip.</p></div>
+    <textarea id="chattext" placeholder="Nachricht an Claude …"></textarea>
+    <div class="chatfuss"><span id="chatort">00:00.00</span><button id="senden" class="blau">Senden</button></div>
+  </section>
+
+  <section id="mitte">
+    <div id="buehne">
+      <video id="video" muted playsinline preload="auto"></video>
+      <video id="video2" muted playsinline preload="auto" style="opacity:0"></video>
+      <div id="info"></div>
+    </div>
+    <div id="transport">
+      <span id="zeit">00:00.00</span>
+      <div class="tmitte">
+        <button id="anfang" title="Anfang (Home)">⏮</button>
+        <button id="play" class="rund" title="Abspielen (Leertaste)">▶</button>
+        <button id="ende" title="Ende (End)">⏭</button>
+      </div>
+      <span id="gesamt">00:00.00</span>
+    </div>
+  </section>
+
+  <section id="rechts">
+    <div class="tabs">
+      <button data-tab="transkript" class="an">Transkript</button>
+      <button data-tab="marker">Marker</button>
+      <button data-tab="entfernt">Entfernt</button>
+    </div>
+    <div id="transkript" class="tab an"></div>
+    <div id="marker" class="tab"></div>
+    <div id="entfernt" class="tab"></div>
+  </section>
+</main>
+
+<footer>
+  <div id="werkzeuge">
+    <button id="teilen" title="Am Abspielkopf teilen (S)">✂ Teilen <kbd>S</kbd></button>
+    <button id="q" title="Clip-Anfang bis Abspielkopf wegschneiden (Q)">⇤ <kbd>Q</kbd></button>
+    <button id="w" title="Abspielkopf bis Clip-Ende wegschneiden (W)">⇥ <kbd>W</kbd></button>
+    <button id="loeschen" title="Ausgewählten Clip löschen (Entf)">🗑 Löschen</button>
+    <button id="neuermarker" title="Marker mit Feedback setzen (M)">🔖 Marker / Feedback <kbd>M</kbd></button>
+    <span class="trenner"></span>
+    <label>Luft je Schnitt <input id="luft" type="number" min="0" max="1000" step="10"> ms</label>
+    <select id="luftmodus"><option value="gleich">beide Seiten gleich</option><option value="getrennt">links und rechts getrennt</option></select>
+    <span id="luftgetrennt" hidden><label>links <input id="luftl" type="number" min="0" max="1000" step="10"></label><label>rechts <input id="luftr" type="number" min="0" max="1000" step="10"></label></span>
+    <span class="trenner"></span>
+    <button id="musik" title="Musik an oder aus (nur Vorschau)">♫ Musik an</button>
+    <span class="rechtsbuendig" id="clipinfo"></span>
+    <label class="zoom">− <input id="zoom" type="range" min="5" max="400" value="60"> +</label>
+  </div>
+  <canvas id="zeitleiste"></canvas>
+</footer>
+
+<div id="hilfeplatte" hidden>
+  <b>Tastenkürzel</b>
+  <p><kbd>Leertaste</kbd> Abspielen und Pause · <kbd>←</kbd><kbd>→</kbd> ein Bild · <kbd>Shift</kbd>+<kbd>←</kbd><kbd>→</kbd> eine Sekunde</p>
+  <p><kbd>S</kbd> teilen · <kbd>Q</kbd> Anfang bis Kopf weg · <kbd>W</kbd> Kopf bis Ende weg · <kbd>Entf</kbd> Clip löschen · <kbd>M</kbd> Marker</p>
+  <p><kbd>Cmd</kbd>+<kbd>Z</kbd> rückgängig · <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> wiederholen</p>
+  <p>Clipkanten mit der Maus ziehen. Rechtsklick auf einen Clip: Kapitel ändern. Mausrad: scrollen, Cmd + Mausrad: zoomen.</p>
+</div>
+<script src="/web/app.js"></script>
+</body>
+</html>
